@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr-CA" data-lang="fr" data-page="accueil" class="sans-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VaultsCollectAll — ton coffre de cartes à collectionner</title>
+<meta name="titre-fr" content="VaultsCollectAll — ton coffre de cartes à collectionner">
+<meta name="titre-en" content="VaultsCollectAll — your trading card vault">
+<meta name="description" content="Scanne tes cartes, suis la valeur de ta collection et achète chez des vendeurs vérifiés. Bientôt sur l'App Store et Google Play. / Scan your cards, track your collection's value and buy from verified sellers. Coming soon to the App Store and Google Play.">
+<meta name="theme-color" content="#070B16">
+<meta property="og:title" content="VaultsCollectAll — ton coffre de cartes à collectionner">
+<meta property="og:description" content="Scanne tes cartes, suis la valeur de ta collection et achète chez des vendeurs vérifiés. Bientôt sur l'App Store et Google Play.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/img/apercu.png">
+<link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/futur.css">
+<script>(function(){var h=document.documentElement;h.classList.remove('sans-js');try{if(h.getAttribute('data-page')!=='accueil')return;var q=new URLSearchParams(location.search);var reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;var c=navigator.connection||{};var faible=c.saveData||(navigator.deviceMemory&&navigator.deviceMemory<=2);var gl=!!window.WebGL2RenderingContext;if(q.get('leger')!=='1'&&(q.get('cinema')==='1'||(!reduit&&!faible&&gl)))h.classList.add('cinema');else if(!reduit&&!sessionStorage.getItem('vca-intro'))h.classList.add('avec-intro');}catch(e){}})();</script>
+</head>
+<body>
+<div class="fond" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+<canvas id="particules" aria-hidden="true"></canvas>
+<div class="progression" aria-hidden="true"></div>
+<a href="#contenu" class="saut"><span lang="fr">Aller au contenu</span><span lang="en">Skip to content</span></a>
+<header class="entete">
+  <div class="conteneur">
+    <a class="logo" href="./" aria-label="VaultsCollectAll"><small>Vaults</small><strong>CollectAll</strong></a>
+    <nav class="nav" aria-label="Navigation">
+      <a class="lien-nav" href="./#fonctions"><span lang="fr">Fonctions</span><span lang="en">Features</span></a>
+      <a class="lien-nav" href="./#abonnements"><span lang="fr">Abonnements</span><span lang="en">Plans</span></a>
+      <a class="lien-nav" href="support.html">Support</a>
+      <div class="langue" role="group" aria-label="Langue / Language">
+        <button type="button" data-l="fr" aria-pressed="true">FR</button>
+        <button type="button" data-l="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="porte-intro" aria-hidden="true">
+  <div class="porte-cadre"><div class="porte"><div class="verrous"><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></div><div class="volant"><span></span><span></span><span></span><b></b></div><div class="porte-v">V</div></div></div>
+  <div class="porte-eclat"></div>
+  <p class="porte-note"><span lang="fr">Ouverture du coffre…</span><span lang="en">Opening the vault…</span></p>
+</div>
+<main id="contenu">
+
+<section class="heros">
+ <div class="heros-collant">
+  <div class="cinema-scene" aria-hidden="true"></div>
+  <div class="cinema-affiche" aria-hidden="true"><div class="porte-cadre"><div class="porte"><div class="verrous"><i style="--a:0deg"></i><i style="--a:30deg"></i><i style="--a:60deg"></i><i style="--a:90deg"></i><i style="--a:120deg"></i><i style="--a:150deg"></i><i style="--a:180deg"></i><i style="--a:210deg"></i><i style="--a:240deg"></i><i style="--a:270deg"></i><i style="--a:300deg"></i><i style="--a:330deg"></i></div><div class="volant"><span></span><span></span><span></span><b></b></div><div class="porte-v">V</div></div></div></div>
+  <div class="cinema-voile" aria-hidden="true"></div>
+  <div class="conteneur heros-grille">
+    <div class="heros-texte">
+      <span class="pastille-etat"><span lang="fr">En développement · bientôt sur iPhone et Android</span><span lang="en">In development · coming soon to iPhone and Android</span></span>
+      <h1 class="geant"><span lang="fr">Ta collection,<br>enfin <span class="texte-or">à sa juste valeur</span>.</span><span lang="en">Your collection,<br>finally <span class="texte-or">valued right</span>.</span></h1>
+      <p class="chapo"><span lang="fr">Scanne tes cartes, range-les dans ton Coffre et suis leur valeur jour après jour, avec des graphiques clairs comme à la bourse. Pensée par des collectionneurs, pour les collectionneurs.</span><span lang="en">Scan your cards, keep them in your Vault and track their value day after day, with clear stock-market style charts. Built by collectors, for collectors.</span></p>
+      <div class="bientot">
+  <span class="pastille-store"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><span lang="fr">Bientôt sur l'</span><span lang="en">Coming soon to the </span><b>App Store</b></span><em><span lang="fr">BIENTÔT</span><span lang="en">SOON</span></em></span>
+  <span class="pastille-store"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><span lang="fr">Bientôt sur </span><span lang="en">Coming soon to </span><b>Google Play</b></span><em><span lang="fr">BIENTÔT</span><span lang="en">SOON</span></em></span>
+</div>
+      <p class="note-ecrans"><span lang="fr">Pokémon, Magic: The Gathering et Yu-Gi-Oh! pour commencer · prix en $ US ou $ CA</span><span lang="en">Pokémon, Magic: The Gathering and Yu-Gi-Oh! to start · prices in US$ or CA$</span></p>
+    </div>
+    <div class="heros-cartes" data-inclinaison role="img" aria-label="Cartes holographiques génériques / Generic holographic cards">
+      <div class="flotte f1"><div class="carte-holo" style="--art:linear-gradient(160deg,#10224a,#2b1d6b 55%,#07101f);--forme:polygon(50% 0,100% 50%,50% 100%,0 50%);--embleme:linear-gradient(135deg,#bff4ff,#4CC9F0);--halo:rgba(76,201,240,.9)">
+  <div class="carte-int"><div class="c-nom"><span lang="fr">Gardien Néon</span><span lang="en">Neon Guardian</span><em>★ 001</em></div><div class="c-art"><i class="holo-art"></i></div><div class="c-txt"></div><div class="c-pied"><span>VAULTS</span><span>001/150</span></div></div>
+  <div class="paillettes"></div><div class="holo"></div><div class="reflet"></div></div></div><div class="flotte f2"><div class="carte-holo" style="--art:linear-gradient(160deg,#2a1150,#5b2a8a 55%,#0d0a20);--forme:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);--embleme:linear-gradient(135deg,#f3e8ff,#A78BFA);--halo:rgba(167,139,250,.9)">
+  <div class="carte-int"><div class="c-nom"><span lang="fr">Spectre Astral</span><span lang="en">Astral Wraith</span><em>★ 042</em></div><div class="c-art"><i class="holo-art"></i></div><div class="c-txt"></div><div class="c-pied"><span>VAULTS</span><span>042/150</span></div></div>
+  <div class="paillettes"></div><div class="holo"></div><div class="reflet"></div></div></div><div class="flotte f3"><div class="carte-holo" style="--art:linear-gradient(160deg,#3a1d06,#8a4b0c 55%,#140a02);--forme:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);--embleme:linear-gradient(135deg,#fff3c4,#F5C542);--halo:rgba(245,197,66,.9)">
+  <div class="carte-int"><div class="c-nom"><span lang="fr">Dragon d’Or</span><span lang="en">Golden Drake</span><em>★ 150</em></div><div class="c-art"><i class="holo-art"></i></div><div class="c-txt"></div><div class="c-pied"><span>VAULTS</span><span>150/150</span></div></div>
+  <div class="paillettes"></div><div class="holo"></div><div class="reflet"></div></div></div>
+      <p class="aide-inclinaison" hidden><span lang="fr">Touche une carte, puis incline ton téléphone</span><span lang="en">Tap a card, then tilt your phone</span></p>
+    </div>
+  </div>
+  <div class="chapitres"><article class="chapitre" data-debut="0.13" data-fin="0.33"><span class="num">01 · <span lang="fr">Ouvre</span><span lang="en">Open</span></span><h2><span lang="fr">Ton Coffre s'ouvre.</span><span lang="en">Your Vault opens.</span></h2><p><span lang="fr">Toutes tes cartes au même endroit, avec leur état, leur langue et leur valeur estimée.</span><span lang="en">All your cards in one place, with their condition, language and estimated value.</span></p></article><article class="chapitre" data-debut="0.4" data-fin="0.6"><span class="num">02 · <span lang="fr">Explore</span><span lang="en">Explore</span></span><h2><span lang="fr">Chaque carte a sa valeur.</span><span lang="en">Every card has its value.</span></h2><p><span lang="fr">Le prix de tes cartes est relevé chaque jour, en $ US ou en $ CA, avec sa source et sa date.</span><span lang="en">Your cards' prices are recorded every day, in US$ or CA$, with their source and date.</span></p></article><article class="chapitre" data-debut="0.66" data-fin="0.85"><span class="num">03 · <span lang="fr">Joue</span><span lang="en">Play</span></span><h2><span lang="fr">Bouge, la lumière suit.</span><span lang="en">Move, and the light follows.</span></h2><p><span lang="fr">Déplace la souris ou incline ton téléphone : le reflet holographique des cartes réagit à ton geste.</span><span lang="en">Move your mouse or tilt your phone: the cards' holographic shine reacts to you.</span></p><button type="button" class="btn-gyro" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span lang="fr">Activer l'inclinaison</span><span lang="en">Enable tilt</span></button></article><article class="chapitre" data-debut="0.89" data-fin="1.0"><span class="num">04 · <span lang="fr">Bientôt</span><span lang="en">Soon</span></span><h2><span lang="fr">Ta collection mérite un coffre.</span><span lang="en">Your collection deserves a vault.</span></h2><p><span lang="fr">VaultsCollectAll arrive bientôt sur iPhone et Android.</span><span lang="en">VaultsCollectAll is coming soon to iPhone and Android.</span></p><div class="bientot">
+  <span class="pastille-store"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><span lang="fr">Bientôt sur l'</span><span lang="en">Coming soon to the </span><b>App Store</b></span><em><span lang="fr">BIENTÔT</span><span lang="en">SOON</span></em></span>
+  <span class="pastille-store"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><span lang="fr">Bientôt sur </span><span lang="en">Coming soon to </span><b>Google Play</b></span><em><span lang="fr">BIENTÔT</span><span lang="en">SOON</span></em></span>
+</div><p class="legende-scene"><span lang="fr">Scène 3D : cartes génériques inventées, sans illustration officielle.</span><span lang="en">3D scene: invented generic cards, no official artwork.</span></p></article></div>
+  <div class="cinema-jauge" aria-hidden="true"><i></i></div>
+  <div class="bulle-vitrine" aria-hidden="true"><span data-vitrine="coffre"><span lang="fr">Cartes gradées · voir le Coffre →</span><span lang="en">Graded cards · see the Vault →</span></span><span data-vitrine="boutique"><span lang="fr">Boîtes scellées · voir la Boutique →</span><span lang="en">Sealed boxes · see the Shop →</span></span><span data-vitrine="scanner"><span lang="fr">Piles de cartes · voir le scanner →</span><span lang="en">Card stacks · see the scanner →</span></span><span data-vitrine="abonnements"><span lang="fr">Voir les abonnements →</span><span lang="en">See the plans →</span></span></div>
+  <button type="button" class="ouvrir-coffre"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span class="si-tactile"><span lang="fr">Touche pour ouvrir</span><span lang="en">Tap to open</span></span><span class="si-souris"><span lang="fr">Clique pour ouvrir</span><span lang="en">Click to open</span></span></button>
+  <button type="button" class="btn-son" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="onde" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="barre-son" d="m16 9 5 6M21 9l-5 6"/></svg><span class="visuellement-cache"><span class="si-coupe"><span lang="fr">Son coupé : activer le son</span><span lang="en">Sound off: turn sound on</span></span><span class="si-actif"><span lang="fr">Son activé : couper le son</span><span lang="en">Sound on: turn sound off</span></span></span></button>
+  <p class="cinema-indice" aria-hidden="true"><i></i><span class="indice-long"><span lang="fr">Défile pour ouvrir le coffre</span><span lang="en">Scroll to open the vault</span></span><span class="indice-court"><span lang="fr">ou défile</span><span lang="en">or scroll</span></span></p>
+  <div class="defiler" aria-hidden="true"><i></i><span lang="fr">Défile</span><span lang="en">Scroll</span></div>
+ </div>
+</section>
+
+<div class="ticker" role="region" aria-label="Ticker d'illustration / Illustrative ticker">
+  <div class="ticker-piste"><div class="ticker-groupe"><span class="tk"><span lang="fr">Coffre · total</span><span lang="en">Vault · total</span><b><span lang="fr">4 510,92 $</span><span lang="en">4,510.92 US$</span></b><span class="bas">▼ <span lang="fr">0,26 %</span><span lang="en">0.26%</span></span></span><span class="tk"><span lang="fr">Charizard · Base Set</span><span lang="en">Charizard · Base Set</span><b><span lang="fr">1 001,05 $</span><span lang="en">1,001.05 US$</span></b><span class="h">▲ <span lang="fr">0,1 %</span><span lang="en">0.1%</span></span></span><span class="tk"><span lang="fr">Umbreon VMAX · Evolving Skies</span><span lang="en">Umbreon VMAX · Evolving Skies</span><b><span lang="fr">2 145,10 $</span><span lang="en">2,145.10 US$</span></b><span class="bas">▼ <span lang="fr">0,7 %</span><span lang="en">0.7%</span></span></span><span class="tk"><span lang="fr">Lugia · Neo Genesis</span><span lang="en">Lugia · Neo Genesis</span><b><span lang="fr">1 300,00 $</span><span lang="en">1,300.00 US$</span></b><span class="h">▲ <span lang="fr">0,2 %</span><span lang="en">0.2%</span></span></span><span class="tk"><span lang="fr">Gengar ex · 30th Celebration</span><span lang="en">Gengar ex · 30th Celebration</span><b><span lang="fr">64,77 $</span><span lang="en">64.77 US$</span></b><span class="bas">▼ <span lang="fr">1,6 %</span><span lang="en">1.6%</span></span></span><span class="tk"><span lang="fr">Coffre · 1 mois</span><span lang="en">Vault · 1 month</span><b><span lang="fr">+317,51 $</span><span lang="en">+317.51 US$</span></b><span class="h">▲ <span lang="fr">7,6 %</span><span lang="en">7.6%</span></span></span></div><div class="ticker-groupe" aria-hidden="true"><span class="tk"><span lang="fr">Coffre · total</span><span lang="en">Vault · total</span><b><span lang="fr">4 510,92 $</span><span lang="en">4,510.92 US$</span></b><span class="bas">▼ <span lang="fr">0,26 %</span><span lang="en">0.26%</span></span></span><span class="tk"><span lang="fr">Charizard · Base Set</span><span lang="en">Charizard · Base Set</span><b><span lang="fr">1 001,05 $</span><span lang="en">1,001.05 US$</span></b><span class="h">▲ <span lang="fr">0,1 %</span><span lang="en">0.1%</span></span></span><span class="tk"><span lang="fr">Umbreon VMAX · Evolving Skies</span><span lang="en">Umbreon VMAX · Evolving Skies</span><b><span lang="fr">2 145,10 $</span><span lang="en">2,145.10 US$</span></b><span class="bas">▼ <span lang="fr">0,7 %</span><span lang="en">0.7%</span></span></span><span class="tk"><span lang="fr">Lugia · Neo Genesis</span><span lang="en">Lugia · Neo Genesis</span><b><span lang="fr">1 300,00 $</span><span lang="en">1,300.00 US$</span></b><span class="h">▲ <span lang="fr">0,2 %</span><span lang="en">0.2%</span></span></span><span class="tk"><span lang="fr">Gengar ex · 30th Celebration</span><span lang="en">Gengar ex · 30th Celebration</span><b><span lang="fr">64,77 $</span><span lang="en">64.77 US$</span></b><span class="bas">▼ <span lang="fr">1,6 %</span><span lang="en">1.6%</span></span></span><span class="tk"><span lang="fr">Coffre · 1 mois</span><span lang="en">Vault · 1 month</span><b><span lang="fr">+317,51 $</span><span lang="en">+317.51 US$</span></b><span class="h">▲ <span lang="fr">7,6 %</span><span lang="en">7.6%</span></span></span></div></div>
+</div>
+<p class="ticker-note"><span lang="fr">Ticker d'illustration · valeurs d'exemple</span><span lang="en">Illustrative ticker · example values</span></p>
+
+<section>
+  <div class="conteneur">
+    <div class="chiffres cine">
+      <div class="chiffre-cle verre"><strong data-compte="3">3</strong><span><span lang="fr">jeux pour commencer</span><span lang="en">games to start</span></span></div>
+      <div class="chiffre-cle verre"><strong data-compte="6">6</strong><span><span lang="fr">périodes de graphique, de 1 jour à tout l'historique</span><span lang="en">chart periods, from 1 day to full history</span></span></div>
+      <div class="chiffre-cle verre"><strong data-compte="99" data-suffixe=" %">99 %</strong><span><span lang="fr">d'avis positifs minimum pour un vendeur vérifié</span><span lang="en">positive ratings minimum for a verified seller</span></span></div>
+      <div class="chiffre-cle verre"><strong data-compte="0" data-suffixe=" $">0 $</strong><span><span lang="fr">pour commencer, avec la version gratuite</span><span lang="en">to start, with the free version</span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="histoire" id="fonctions" aria-label="Comment ça marche / How it works">
+  <div class="histoire-collant">
+    <div class="histoire-texte">
+      <div class="histoire-barre" aria-hidden="true"><i></i></div>
+      <div class="etapes"><article class="etape actif"><div class="etape-tete"><span class="num">01 · <span lang="fr">Scanne</span><span lang="en">Scan</span></span><span class="etat dispo"><span lang="fr">Prêt · en test</span><span lang="en">Built · in testing</span></span></div><h3><span lang="fr">Ta carte, identifiée en quelques secondes.</span><span lang="en">Your card, identified in seconds.</span></h3><p><span lang="fr">Un cadre guidé, puis la bonne version de la carte dans les bases de données officielles des jeux : extension, numéro, variante, langue et état.</span><span lang="en">A guided frame, then the right version of the card from the games' official databases: set, number, variant, language and condition.</span></p><ul><li><span lang="fr">Cartes anglaises d'abord, chaque carte garde sa langue</span><span lang="en">English cards first, each card keeps its language</span></li><li><span lang="fr">Reconnaissance automatique par photo : bientôt</span><span lang="en">Automatic photo recognition: coming soon</span></li></ul></article><article class="etape"><div class="etape-tete"><span class="num">02 · <span lang="fr">Range</span><span lang="en">Collect</span></span><span class="etat dispo"><span lang="fr">Prêt · en test</span><span lang="en">Built · in testing</span></span></div><h3><span lang="fr">Ton Coffre, ta collection, sa valeur.</span><span lang="en">Your Vault, your collection, its value.</span></h3><p><span lang="fr">Toutes tes cartes au même endroit, avec l'état, la quantité, le prix payé et la valeur totale estimée, en $ US ou en $ CA.</span><span lang="en">All your cards in one place, with condition, quantity, price paid and total estimated value, in US$ or CA$.</span></p><ul><li><span lang="fr">Prix en euros convertis au taux de la Banque du Canada, toujours indiqué</span><span lang="en">Euro prices converted at the Bank of Canada rate, always shown</span></li><li><span lang="fr">Ta collection reste sur ton téléphone</span><span lang="en">Your collection stays on your phone</span></li></ul></article><article class="etape"><div class="etape-tete"><span class="num">03 · <span lang="fr">Suis</span><span lang="en">Track</span></span><span class="etat dispo"><span lang="fr">Prêt · en test</span><span lang="en">Built · in testing</span></span></div><h3><span lang="fr">La valeur, comme à la bourse.</span><span lang="en">Value, like the stock market.</span></h3><p><span lang="fr">Chaque jour, l'appli relève le prix de tes cartes et trace la courbe : 1 jour, 7 jours, 1 mois, 3 mois, 1 an ou tout l'historique.</span><span lang="en">Every day, the app records your cards' prices and draws the curve: 1 day, 7 days, 1 month, 3 months, 1 year or full history.</span></p><ul><li><span lang="fr">Une seule source par courbe, jamais de mélange</span><span lang="en">One source per chart, never mixed</span></li><li><span lang="fr">Source et date du prix toujours affichées</span><span lang="en">Price source and date always shown</span></li></ul></article><article class="etape"><div class="etape-tete"><span class="num">04 · <span lang="fr">Achète</span><span lang="en">Shop</span></span><span class="etat bientot"><span lang="fr">Bientôt</span><span lang="en">Coming soon</span></span></div><h3><span lang="fr">Des vendeurs vérifiés, sans mauvaise surprise.</span><span lang="en">Verified sellers, no bad surprises.</span></h3><p><span lang="fr">La Boutique affichera des annonces eBay triées pour toi. L'achat se fait sur eBay : aucun paiement ne passe par l'appli. Écran montré avec des produits d'EXEMPLE.</span><span lang="en">The Shop will show eBay listings sorted for you. Purchases happen on eBay: no payment goes through the app. Screen shown with EXAMPLE products.</span></p><ul><li><span lang="fr">Badge « Vendeur vérifié » : 99 % d'avis positifs et 500 évaluations au minimum</span><span lang="en">“Verified seller” badge: at least 99% positive and 500 ratings</span></li><li><span lang="fr">Livraison toujours affichée, livraisons abusives masquées</span><span lang="en">Shipping always shown, abusive shipping hidden</span></li></ul></article></div>
+    </div>
+    <div class="scene3d">
+      <div class="iphone3d">
+        <div class="couche" style="--z:-7px"></div><div class="couche" style="--z:-5px"></div><div class="couche" style="--z:-3px"></div><div class="couche" style="--z:-1px"></div><div class="couche" style="--z:1px"></div><div class="couche" style="--z:3px"></div><div class="couche" style="--z:5px"></div><div class="couche" style="--z:7px"></div><div class="cote d"></div><div class="cote g"></div>
+        <div class="face arriere"><div class="module"><i></i><i></i><i></i></div><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="6" width="52" height="52" rx="12" fill="none" stroke="#4CC9F0" stroke-width="3"/><path d="M19 19l13 28 13-28" fill="none" stroke="#F5C542" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="face avant"><div class="ecran-zone"><div class="ilot"></div>
+          <div class="ecran3d actif"><div class="scanner"><div class="statut" aria-hidden="true"><span>9:41</span><i><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13" y="0" width="3" height="11" rx="1"/></svg><b></b></i></div>
+    <div class="barre"><span class="rond">✕</span><span class="jeu"><span lang="fr">Cartes à collectionner</span><span lang="en">Trading cards</span></span><span class="rond">⚡</span></div>
+    <div class="cadre"><span class="coin c1"></span><span class="coin c2"></span><span class="coin c3"></span><span class="coin c4"></span>
+      <div class="carte"><div class="nom"></div><div class="art"></div><div class="txt"></div></div><div class="laser"></div></div>
+    <div class="aide"><span lang="fr">Place ta carte dans le cadre</span><span lang="en">Place your card in the frame</span><span><span lang="fr">Bonne lumière, sans reflet</span><span lang="en">Good light, no glare</span></span></div>
+    <div class="declencheur"></div></div></div>
+          <div class="ecran3d"><div class="statut" aria-hidden="true"><span>9:41</span><i><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13" y="0" width="3" height="11" rx="1"/></svg><b></b></i></div><img src="assets/img/ecran-coffre-786.webp" srcset="assets/img/ecran-coffre-393.webp 393w, assets/img/ecran-coffre-786.webp 786w, assets/img/ecran-coffre-1179.webp 1179w" sizes="(max-width: 900px) 212px, 268px" width="1179" height="1977" loading="lazy" decoding="async" alt="Écran Coffre : valeur estimée et graphique / Vault screen: estimated value and chart"></div>
+          <div class="ecran3d"><div class="statut" aria-hidden="true"><span>9:41</span><i><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13" y="0" width="3" height="11" rx="1"/></svg><b></b></i></div><img src="assets/img/ecran-fiche-graphique-786.webp" srcset="assets/img/ecran-fiche-graphique-393.webp 393w, assets/img/ecran-fiche-graphique-786.webp 786w, assets/img/ecran-fiche-graphique-1179.webp 1179w" sizes="(max-width: 900px) 212px, 268px" width="1179" height="1977" loading="lazy" decoding="async" alt="Graphique d'évolution du prix d'une carte / Card price history chart"></div>
+          <div class="ecran3d"><div class="statut" aria-hidden="true"><span>9:41</span><i><svg width="16" height="11" viewBox="0 0 16 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13" y="0" width="3" height="11" rx="1"/></svg><b></b></i></div><img src="assets/img/ecran-boutique-786.webp" srcset="assets/img/ecran-boutique-393.webp 393w, assets/img/ecran-boutique-786.webp 786w, assets/img/ecran-boutique-1179.webp 1179w" sizes="(max-width: 900px) 212px, 268px" width="1179" height="1977" loading="lazy" decoding="async" alt="Boutique avec produits d'exemple / Shop with example products"></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="conteneur"><p class="legende"><span lang="fr">Captures de l'appli en développement · valeurs d'illustration · cartes génériques à la place des illustrations officielles</span><span lang="en">Screens from the app in development · illustrative values · generic cards in place of official artwork</span></p></div>
+
+<section>
+  <div class="conteneur">
+    <p class="titre-section"><span lang="fr">Fonctions</span><span lang="en">Features</span></p>
+    <h2 class="titre-cine"><span lang="fr">Tout ce qu'il faut pour connaître ta collection.</span><span lang="en">Everything you need to know your collection.</span></h2>
+    <p class="intro"><span lang="fr">On t'indique honnêtement ce qui est déjà construit et en test, et ce qui arrive bientôt.</span><span lang="en">We tell you honestly what is already built and in testing, and what is coming soon.</span></p>
+    <div class="bento">
+      <article class="tuile large verre cine" id="coffre"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5V7M12 17v-1.5M15.5 12H17M7 12h1.5"/></svg></div><h3><span lang="fr">Coffre et graphiques</span><span lang="en">Vault &amp; charts</span></h3>
+        <p><span lang="fr">La valeur de chaque carte et de tout le Coffre, relevée chaque jour.</span><span lang="en">The value of every card and of the whole Vault, recorded daily.</span></p>
+        <svg class="mini-graphe" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ADE80" stop-opacity=".35"/><stop offset="1" stop-color="#4ADE80" stop-opacity="0"/></linearGradient></defs>
+          <path class="aire" d="M0 92 L30 84 L55 88 L80 70 L105 74 L130 58 L160 62 L185 46 L210 52 L240 38 L265 44 L290 30 L320 34 L345 20 L370 26 L400 12 L400 110 L0 110Z" fill="url(#ga)"/>
+          <path class="trait" d="M0 92 L30 84 L55 88 L80 70 L105 74 L130 58 L160 62 L185 46 L210 52 L240 38 L265 44 L290 30 L320 34 L345 20 L370 26 L400 12"/></svg>
+        <div class="periodes" aria-hidden="true"><span>1J</span><span>7J</span><span class="on">1M</span><span>3M</span><span>1A</span><span>MAX</span></div>
+        <span class="etat dispo"><span lang="fr">Prêt · en test</span><span lang="en">Built · in testing</span></span></article>
+      <article class="tuile large verre cine" id="boutique"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 4.5 4h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></svg></div><h3><span lang="fr">Boutique de vendeurs vérifiés</span><span lang="en">Verified-seller Shop</span></h3>
+        <p><span lang="fr">Des annonces eBay filtrées pour toi, et on te montre ce qu'on écarte.</span><span lang="en">eBay listings filtered for you, and we show you what we filter out.</span></p>
+        <div class="mini-annonces">
+          <div><span><span lang="fr">Carte gradée PSA 9</span><span lang="en">PSA 9 graded card</span><span class="exemple"><span lang="fr">EXEMPLE</span><span lang="en">EXAMPLE</span></span></span><span class="ok">✓ <span lang="fr">Vendeur vérifié</span><span lang="en">Verified seller</span></span><b>4 850 $</b></div>
+          <div><span><span lang="fr">Coffret scellé</span><span lang="en">Sealed box</span><span class="exemple"><span lang="fr">EXEMPLE</span><span lang="en">EXAMPLE</span></span></span><span class="ok">✓ <span lang="fr">Livraison gratuite</span><span lang="en">Free shipping</span></span><b>64,99 $</b></div>
+          <div class="non"><span><span lang="fr">« Prix choc » 89 $</span><span lang="en">“Bargain” 89$</span></span><em><span lang="fr">Livraison 149 $ : masquée</span><span lang="en">149$ shipping: hidden</span></em><b>89 $</b></div>
+        </div>
+        <span class="etat bientot"><span lang="fr">Bientôt</span><span lang="en">Coming soon</span></span></article>
+      <article class="tuile verre cine" id="scanner"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></div><h3><span lang="fr">Scanner</span><span lang="en">Scanner</span></h3><p><span lang="fr">Photo, puis identification dans les bases officielles des jeux. Reconnaissance automatique : bientôt.</span><span lang="en">Photo, then identification in the games' official databases. Automatic recognition: coming soon.</span></p><span class="etat dispo"><span lang="fr">Prêt · en test</span><span lang="en">Built · in testing</span></span></article>
+      <article class="tuile or verre cine"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></div><h3><span lang="fr">$ US ou $ CA</span><span lang="en">US$ or CA$</span></h3><p><span lang="fr">Les euros sont convertis au taux de la Banque du Canada, et c'est toujours indiqué.</span><span lang="en">Euros are converted at the Bank of Canada rate, and it is always shown.</span></p><span class="etat dispo"><span lang="fr">Prêt · en test</span><span lang="en">Built · in testing</span></span></article>
+      <article class="tuile verre cine"><div class="icone"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3><span lang="fr">Tes données, chez toi</span><span lang="en">Your data, on your phone</span></h3><p><span lang="fr">Pas de compte pour l'instant : tout reste sur ton téléphone. Aucun outil publicitaire.</span><span lang="en">No account for now: everything stays on your phone. No advertising tools.</span></p><span class="etat dispo"><span lang="fr">Prêt · en test</span><span lang="en">Built · in testing</span></span></article>
+    </div>
+  </div>
+</section>
+
+<section id="abonnements">
+  <div class="conteneur">
+    <p class="titre-section"><span lang="fr">Abonnements</span><span lang="en">Plans</span></p>
+    <h2 class="titre-cine"><span lang="fr">Gratuit pour commencer. Plus loin si tu veux.</span><span lang="en">Free to start. Go further if you want.</span></h2>
+    <p class="intro"><span lang="fr">Les prix seront annoncés au lancement. Les abonnements passeront par l'App Store ou Google Play, résiliables en tout temps. Le contenu de chaque niveau peut encore évoluer d'ici là.</span><span lang="en">Prices will be announced at launch. Subscriptions will go through the App Store or Google Play, cancel anytime. What each plan includes may still change before then.</span></p>
+    <div class="grille-abos">
+      <article class="abo verre cine"><h3><span lang="fr">Gratuit</span><span lang="en">Free</span></h3><p class="prix">0 $</p><ul>
+        <li><span lang="fr">Le Coffre et sa valeur estimée</span><span lang="en">The Vault and its estimated value</span></li>
+        <li><span lang="fr">Identification de cartes</span><span lang="en">Card identification</span></li>
+        <li><span lang="fr">Graphiques de base</span><span lang="en">Basic charts</span></li></ul></article>
+      <article class="abo verre cine"><h3><span lang="fr">Léger</span><span lang="en">Light</span></h3><p class="prix"><span lang="fr">Prix au lancement</span><span lang="en">Price at launch</span></p><ul>
+        <li><span lang="fr">Plus de scans par mois</span><span lang="en">More scans per month</span></li>
+        <li><span lang="fr">Historique de prix plus long</span><span lang="en">Longer price history</span></li>
+        <li class="plus-tard"><span lang="fr">Sauvegarde en ligne (bientôt)</span><span lang="en">Online backup (soon)</span></li></ul></article>
+      <article class="abo vedette cine"><span class="badge-vedette"><span lang="fr">LE PLUS COMPLET</span><span lang="en">MOST COMPLETE</span></span><h3>Collector</h3><p class="prix"><span lang="fr">Prix au lancement</span><span lang="en">Price at launch</span></p><ul>
+        <li><span lang="fr">Scans illimités</span><span lang="en">Unlimited scans</span></li>
+        <li><span lang="fr">Historique complet et tous les graphiques</span><span lang="en">Full history and every chart</span></li>
+        <li class="plus-tard"><span lang="fr">Alertes de prix (bientôt)</span><span lang="en">Price alerts (soon)</span></li></ul></article>
+      <article class="abo verre cine"><h3>Pro</h3><p class="prix"><span lang="fr">Plus tard</span><span lang="en">Later</span></p><ul>
+        <li><span lang="fr">Tout Collector</span><span lang="en">Everything in Collector</span></li>
+        <li class="plus-tard"><span lang="fr">Outils pour vendre tes cartes sur eBay (bientôt)</span><span lang="en">Tools to sell your cards on eBay (soon)</span></li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="final2">
+  <div class="anneaux" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="surtitre">VaultsCollectAll</p>
+  <h2 class="titre-cine"><span lang="fr">Le coffre s'ouvre bientôt.</span><span lang="en">The vault opens soon.</span></h2>
+  <p class="chapo" style="margin:12px auto 0"><span lang="fr">L'appli est en test. Elle arrivera sur l'App Store et Google Play dès qu'elle sera prête, pas avant.</span><span lang="en">The app is in testing. It will reach the App Store and Google Play as soon as it is ready, not before.</span></p>
+  <div class="bientot">
+  <span class="pastille-store"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span><span lang="fr">Bientôt sur l'</span><span lang="en">Coming soon to the </span><b>App Store</b></span><em><span lang="fr">BIENTÔT</span><span lang="en">SOON</span></em></span>
+  <span class="pastille-store"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3.5v17l14-8.5z"/></svg><span><span lang="fr">Bientôt sur </span><span lang="en">Coming soon to </span><b>Google Play</b></span><em><span lang="fr">BIENTÔT</span><span lang="en">SOON</span></em></span>
+</div>
+</section>
+</main>
+<footer class="pied">
+  <div class="conteneur">
+    <a class="logo" href="./"><small>Vaults</small><strong>CollectAll</strong></a>
+    <div class="liens">
+      <a href="confidentialite.html"><span lang="fr">Politique de confidentialité</span><span lang="en">Privacy Policy</span></a>
+      <a href="conditions.html"><span lang="fr">Conditions d'utilisation</span><span lang="en">Terms of Use</span></a>
+      <a href="affiliation.html"><span lang="fr">Mention d'affiliation</span><span lang="en">Affiliate Disclosure</span></a>
+      <a href="support.html"><span lang="fr">Support et contact</span><span lang="en">Support &amp; Contact</span></a>
+    </div>
+    <p><span lang="fr">VaultsCollectAll est en développement : l'appli n'est pas encore offerte sur l'App Store ni sur Google Play.</span><span lang="en">VaultsCollectAll is in development: the app is not yet available on the App Store or Google Play.</span></p>
+    <p><span lang="fr">Lorsque la Boutique sera ouverte, certains liens seront des liens d'affiliation (eBay Partner Network) : Vaults pourra recevoir une commission si tu achètes, sans frais pour toi.</span><span lang="en">Once the Shop opens, some links will be affiliate links (eBay Partner Network): Vaults may earn a commission if you buy, at no cost to you.</span></p>
+    <p><span lang="fr">Pokémon, Magic: The Gathering, Yu-Gi-Oh!, eBay, TCGplayer, Cardmarket, App Store et Google Play sont des marques de leurs propriétaires respectifs. VaultsCollectAll n'est ni affilié à ces entreprises, ni commandité ou approuvé par elles. Les noms de jeux et de cartes servent uniquement à identifier les cartes.</span><span lang="en">Pokémon, Magic: The Gathering, Yu-Gi-Oh!, eBay, TCGplayer, Cardmarket, App Store and Google Play are trademarks of their respective owners. VaultsCollectAll is not affiliated with, sponsored or endorsed by these companies. Game and card names are used only to identify cards.</span></p>
+    <p>© <span data-annee>2026</span> Vaults. <span lang="fr">Tous droits réservés.</span><span lang="en">All rights reserved.</span></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/futur.js"></script>
+</body>
+</html>
