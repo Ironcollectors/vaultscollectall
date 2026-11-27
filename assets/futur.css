@@ -381,3 +381,17 @@ h1, h2, h3, .chapitre h2, .etape h3 { font-kerning: normal; text-rendering: opti
 .cinema .bulle-vitrine.visible { opacity: 1; }
 .bulle-vitrine > span { display: none; }
 .bulle-vitrine > span.actif { display: inline; }
+
+/* ——— Correctifs du bas de l'accueil (28 nov.) : rien ne se chevauche, même sur petit écran ou gros texte ——— */
+.pastille-store { max-width: 100%; flex-wrap: wrap; justify-content: center; text-align: center; row-gap: 4px; line-height: 1.3; }
+.pastille-store em { white-space: nowrap; }
+.bientot { row-gap: 10px; }
+.final2 { isolation: isolate; padding-bottom: 110px; }
+.final2 .anneaux { z-index: -1; opacity: 0.85; }
+.final2 h2, .final2 .chapo { text-shadow: 0 2px 18px rgba(7, 11, 22, 0.9); }
+.final2 .chapo { max-width: 560px; margin-left: auto; margin-right: auto; }
+.pied { position: relative; z-index: 1; background: rgba(7, 11, 22, 0.88); }
+@media (max-width: 380px) {
+  .final2 { padding: 72px 16px 96px; }
+  .pastille-store { padding: 10px 12px; font-size: 13px; gap: 8px; }
+}
